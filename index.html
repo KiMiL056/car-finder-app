@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Car Finder</title>
+</head>
+<body>
+
+<h1>Car Finder 🚗</h1>
+
+<input type="text" id="brand" placeholder="Masukkan brand (contoh: Nissan)">
+<button onclick="getCars()">Search</button>
+
+<div id="result"></div>
+
+<script>
+async function getCars() {
+  let brand = document.getElementById("brand").value;
+
+  let response = await fetch(`https://api.api-ninjas.com/v1/cars?make=${brand}`, {
+    headers: {
+      'X-Api-Key': 'YblEde21PPWjVDHI9ze5iQTDSBpFbeD0KIYI8hW7'
+    }
+  });
+
+  let data = await response.json();
+
+  let output = "";
+  data.forEach(car => {
+    output += `
+      <p>
+        <b>${car.make} ${car.model}</b><br>
+        Tahun: ${car.year}<br>
+        Engine: ${car.engine_type}
+      </p>
+      <hr>
+    `;
+  });
+
+  document.getElementById("result").innerHTML = output;
+}
+</script>
+
+</body>
+</html>
